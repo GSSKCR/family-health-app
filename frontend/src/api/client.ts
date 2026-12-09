@@ -98,3 +98,16 @@ export interface HealthMetric {
   notes: string | null;
   createdAt: string;
 }
+
+export interface AiChatMessage {
+  id: string;
+  patientProfileId: string;
+  role: 'USER' | 'ASSISTANT';
+  content: string;
+  createdAt: string;
+}
+
+export interface ChatExchangeResponse {
+  userMessage: AiChatMessage;
+  assistantMessage: AiChatMessage;
+}

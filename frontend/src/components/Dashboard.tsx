@@ -18,6 +18,7 @@ import type { PatientProfile, UserSession } from '../api/client';
 import { DocumentsSection } from './DocumentsSection';
 import { MedicationsSection } from './MedicationsSection';
 import { MetricsSection } from './MetricsSection';
+import { AiAssistantSection } from './AiAssistantSection';
 
 interface DashboardProps {
   session: UserSession;
@@ -155,7 +156,7 @@ export function Dashboard({ session, onLogout }: DashboardProps) {
     { id: 'documents', label: 'Medical Documents', icon: <FileText className="w-4 h-4" />, ready: true },
     { id: 'medications', label: 'Medications', icon: <Pill className="w-4 h-4" />, ready: true },
     { id: 'metrics', label: 'Health Metrics', icon: <Activity className="w-4 h-4" />, ready: true },
-    { id: 'ai', label: 'AI Assistant', icon: <Bot className="w-4 h-4" />, ready: false },
+    { id: 'ai', label: 'AI Assistant', icon: <Bot className="w-4 h-4" />, ready: true },
   ];
 
   return (
@@ -351,17 +352,7 @@ export function Dashboard({ session, onLogout }: DashboardProps) {
         ): activeTab === 'metrics' ? (
           <MetricsSection patients={patients} />
         ): (
-          /* Placeholder card for upcoming modules */
-          <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center max-w-lg mx-auto space-y-3">
-            <h3 className="text-lg font-semibold text-slate-900 capitalize">
-              {activeTab} Section
-            </h3>
-            <p className="text-sm text-slate-600">
-              Your Family Profiles are ready! We will build this section in the
-              upcoming modules (Document Vault, Medicine Tracker, Health
-              Charts, and Gemini AI Assistant).
-            </p>
-          </div>
+           <AiAssistantSection patients={patients} />
         )}
       </main>
 
