@@ -85,3 +85,16 @@ export interface Medication {
   takenTodayCount: number;
   lastTakenAt: string | null;
 }
+
+export interface HealthMetric {
+  id: string;
+  patientProfileId: string;
+  metricType: string;
+  value: number;
+  secondaryValue: number | null;
+  unit: string;
+  contextLabel: string | null;
+  measuredAt: string;
+  notes: string | null;
+  createdAt: string;
+}
