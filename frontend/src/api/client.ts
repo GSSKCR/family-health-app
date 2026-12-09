@@ -68,3 +68,20 @@ export interface MedicalDocument {
   notes: string | null;
   createdAt: string;
 }
+
+export interface Medication {
+  id: string;
+  patientProfileId: string;
+  name: string;
+  dosage: string | null;
+  frequency: string | null;
+  scheduleTimes: string | null;
+  instructions: string | null;
+  prescribedBy: string | null;
+  startDate: string | null;
+  endDate: string | null;
+  active: boolean;
+  notes: string | null;
+  takenTodayCount: number;
+  lastTakenAt: string | null;
+}

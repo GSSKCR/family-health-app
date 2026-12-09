@@ -16,6 +16,7 @@ import {
 import { api } from '../api/client';
 import type { PatientProfile, UserSession } from '../api/client';
 import { DocumentsSection } from './DocumentsSection';
+import { MedicationsSection } from './MedicationsSection';
 
 interface DashboardProps {
   session: UserSession;
@@ -151,7 +152,7 @@ export function Dashboard({ session, onLogout }: DashboardProps) {
   const navItems: { id: SectionTab; label: string; icon: React.ReactNode; ready: boolean }[] = [
     { id: 'family', label: 'Family Members', icon: <Users className="w-4 h-4" />, ready: true },
     { id: 'documents', label: 'Medical Documents', icon: <FileText className="w-4 h-4" />, ready: true },
-    { id: 'medications', label: 'Medications', icon: <Pill className="w-4 h-4" />, ready: false },
+    { id: 'medications', label: 'Medications', icon: <Pill className="w-4 h-4" />, ready: true },
     { id: 'metrics', label: 'Health Metrics', icon: <Activity className="w-4 h-4" />, ready: false },
     { id: 'ai', label: 'AI Assistant', icon: <Bot className="w-4 h-4" />, ready: false },
   ];
@@ -344,6 +345,8 @@ export function Dashboard({ session, onLogout }: DashboardProps) {
           </div>
         ) : activeTab === 'documents' ? (
           <DocumentsSection patients={patients} />
+        ) : activeTab === 'medications' ? (
+          <MedicationsSection patients={patients} />
         ): (
           /* Placeholder card for upcoming modules */
           <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center max-w-lg mx-auto space-y-3">
